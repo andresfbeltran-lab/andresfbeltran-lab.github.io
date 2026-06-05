@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>De la Fila Física a la Respuesta Digital - Blog de Diseño Organizacional</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Partículas Interactivas de Fondo -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Header Section -->
+    <header class="main-header" id="parallax-header">
+        <div class="header-bg" id="header-bg"></div>
+        <div class="header-overlay"></div>
+        <div class="header-container" id="header-container">
+            <div class="tag">PROPUESTA DE REDISEÑO ORGANIZACIONAL</div>
+            <h1>De la Fila Física a la Respuesta Digital</h1>
+            <p class="subtitle">El Chatbot de Atención y PQRs como Nueva Tecnoestructura en la Notaría Tercera de Popayán</p>
+            <div class="author-meta">
+                <span><i class="fa-solid fa-graduation-cap"></i> Proyecto Final - Diseño Organizacional 2026</span>
+                <span class="separator">|</span>
+                <span><i class="fa-solid fa-calendar-days"></i> Junio 2, 2026</span>
+            </div>
+        </div>
+        <!-- Capa del Escudo de Colombia -->
+        <div class="header-shield-container" id="header-shield">
+            <img src="escudo_colombia.png" alt="Escudo de Colombia" class="header-shield-img">
+        </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <div class="layout-container">
+        <main class="blog-content">
+            <!-- Article Body -->
+            <article>
+                <p class="lead">
+                    En el ámbito del diseño organizacional, las instituciones públicas y reguladas —como las notarías— han operado tradicionalmente bajo el modelo clásico de la <strong>Burocracia Mecánica</strong> de Henry Mintzberg. Este modelo destaca por la estandarización de procesos y su rigidez estructural, pero suele generar esperas insostenibles para los clientes. Proponemos un rediseño clave: el chatbot de atención y PQRs.
+                </p>
+
+                <h2>1. El Diagnóstico: La Rigidez de los Silos y el Cuello de Botella Operativo</h2>
+                <p>
+                    Actualmente, la estructura de la notaría traslada la presión operativa directamente al cliente mediante largas esperas físicas. Ante la rigidez de los puestos de trabajo estructurados en silos funcionales (Protocolo, Autenticaciones, Registro Civil y Escrituración), no existe un primer filtro eficiente para resolver dudas procedimentales básicas.
+                </p>
+                
+                <div class="quote-box">
+                    <p>"La estructura organizacional carece de flexibilidad o personal de apoyo para absorber picos de trabajo o ausencias. La presión y la sobrecarga se trasladan directamente al cliente, quien debe asumir el costo en tiempo mediante largas esperas."</p>
+                    <cite>— Diagnóstico de la Notaría Tercera de Popayán</cite>
+                </div>
+
+                <p>
+                    Esto genera que abogados altamente especializados y coordinadores de área tengan que suspender sus labores jurídicas críticas (como la revisión minuciosa de títulos y escrituras) para atender preguntas repetitivas sobre horarios de atención, tarifas vigentes o requisitos documentales básicos.
+                </p>
+
+                <h2>2. La Propuesta de Rediseño: El Chatbot como Extensión de la Tecnoestructura</h2>
+                <p>
+                    La propuesta consiste en implementar un <strong>Chatbot conversacional inteligente</strong> en la página web oficial. En la teoría de Mintzberg, la <strong>tecnoestructura</strong> la componen los analistas encargados de estandarizar el trabajo de los demás.
+                </p>
+                <p>
+                    El chatbot actúa como una extensión digital de esta tecnoestructura. No es una simple herramienta de comunicación; es un <strong>dispositivo de estandarización del servicio de atención al cliente</strong>. Al asumir los primeros filtros de información, el bot asegura que las consultas ingresen formateadas y estructuradas, o se resuelvan en la nube sin tocar al núcleo operativo.
+                </p>
+
+                <div class="diagram-box">
+                    <h3>Flujo de Información del Rediseño Propuesto</h3>
+                    <div class="diagram-visual">
+                        <div class="node user-node"><i class="fa-solid fa-user"></i><br>Usuario Web</div>
+                        <div class="connector"><i class="fa-solid fa-arrow-right"></i></div>
+                        <div class="node bot-node"><i class="fa-solid fa-robot"></i><br>Chatbot (Filtro 1)</div>
+                        <div class="branch-connector">
+                            <span class="branch-up">Resuelve 40%<br><i class="fa-solid fa-arrow-trend-up"></i></span>
+                            <span class="branch-down">Escala Caso 60%<br><i class="fa-solid fa-arrow-trend-down"></i></span>
+                        </div>
+                        <div class="destinations">
+                            <div class="node solve-node"><i class="fa-solid fa-circle-check"></i><br>Autoservicio</div>
+                            <div class="node core-node"><i class="fa-solid fa-users-gear"></i><br>Núcleo Operativo</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h2>3. Impacto en el Diseño Organizacional</h2>
+                <p>
+                    La integración de este asistente conversacional inteligente tiene tres impactos directos y positivos en las dimensiones del diseño estructural:
+                </p>
+
+                <!-- Accordion Tabs -->
+                <div class="accordion-container">
+                    <div class="accordion-item active">
+                        <button class="accordion-header" onclick="toggleAccordion(this)">
+                            <span><i class="fa-solid fa-compress-arrows-alt icon-blue"></i> A. Descompresión del Núcleo Operativo</span>
+                            <i class="fa-solid fa-chevron-down chevron"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <p>
+                                El chatbot absorberá de forma autónoma hasta el 40% de las interacciones iniciales (como los requisitos de autenticación, horarios de atención y tarifas fijadas por la Superintendencia de Notariado y Registro). Esto elimina las interrupciones constantes sobre los coordinadores y abogados de Escrituración, permitiendo que enfoquen su tiempo en el control jurídico estricto y la revisión final de escrituras de manera más rápida y segura.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header" onclick="toggleAccordion(this)">
+                            <span><i class="fa-solid fa-chart-column icon-blue"></i> B. Canalización y Formalización de PQRs</span>
+                            <i class="fa-solid fa-chevron-down chevron"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <p>
+                                En lugar de medir el descontento de forma empírica o visual basada en el "trabajo represado" y el estrés en la sala de espera, el chatbot formaliza el canal de PQRs. Al registrar cada solicitud digitalmente, se entrega al vértice estratégico (el Notario Titular y la Gerencia Administrativa) indicadores reales y estructurados sobre los cuellos de botella del servicio para la toma de decisiones estratégicas.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header" onclick="toggleAccordion(this)">
+                            <span><i class="fa-solid fa-network-wired icon-blue"></i> C. Coherencia Tecnológica e Integración Digital</span>
+                            <div class="badge">IA</div>
+                            <i class="fa-solid fa-chevron-down chevron"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <p>
+                                Al complementar el agente de IA que la Notaría ya utiliza para la estructuración y redacción en el área de Escrituración, el chatbot unifica el diseño tecnológico interno y externo. Esto demuestra que una estructura mecánica tradicional puede evolucionar para absorber alta demanda urbana sin inflar permanentemente los costos fijos de nómina.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <h2>Conclusión</h2>
+                <p>
+                    El rediseño organizacional de una Burocracia Mecánica no requiere disolver sus silos ni descentralizar la autoridad jurídica, ya que la firma final del Notario es el garante de la fe pública. En su lugar, el fortalecimiento de la <strong>tecnoestructura</strong> a través de herramientas inteligentes como este chatbot permite aislar el núcleo operativo de las perturbaciones cotidianas de la demanda, logrando procesos eficientes, un ambiente de trabajo descompreso y una respuesta al usuario mucho más ágil y moderna.
+                </p>
+            </article>
+
+            <!-- Interactive Gerencia Dashboard Section (To show PQR collection in real-time) -->
+            <section id="gerencia-dashboard" class="dashboard-section">
+                <div class="dashboard-header">
+                    <div class="badge-live"><span class="dot"></span> SISTEMA DE CONTROL DE LA TECNOESTRUCTURA</div>
+                    <h2>Panel de Gerencia: Análisis de PQRs en Tiempo Real</h2>
+                    <p>Este panel simula la vista del Vértice Estratégico (la Gerencia de la Notaría). Registra de forma automatizada las PQRs capturadas por el chatbot en la página web.</p>
+                </div>
+
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-icon"><i class="fa-solid fa-receipt"></i></div>
+                        <div class="kpi-data">
+                            <span class="kpi-label">PQRs Registradas</span>
+                            <span id="kpi-total" class="kpi-value">12</span>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon icon-yellow"><i class="fa-solid fa-clock"></i></div>
+                        <div class="kpi-data">
+                            <span class="kpi-label">Tiempo Medio Respuesta</span>
+                            <span class="kpi-value">2.4 min</span>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon icon-green"><i class="fa-solid fa-filter"></i></div>
+                        <div class="kpi-data">
+                            <span class="kpi-label">Filtradas por Chatbot</span>
+                            <span class="kpi-value">42.5%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-charts">
+                    <div class="chart-container">
+                        <h3>PQRs por Tipo de Solicitud</h3>
+                        <div class="bar-chart">
+                            <div class="bar-row">
+                                <span class="bar-label">Escrituración</span>
+                                <div class="bar-wrapper"><div class="bar-fill" style="width: 50%;"></div></div>
+                                <span id="bar-escrituracion" class="bar-val">6</span>
+                            </div>
+                            <div class="bar-row">
+                                <span class="bar-label">Autenticación</span>
+                                <div class="bar-wrapper"><div class="bar-fill" style="width: 25%;"></div></div>
+                                <span id="bar-autenticacion" class="bar-val">3</span>
+                            </div>
+                            <div class="bar-row">
+                                <span class="bar-label">Registro Civil</span>
+                                <div class="bar-wrapper"><div class="bar-fill" style="width: 17%;"></div></div>
+                                <span id="bar-registro" class="bar-val">2</span>
+                            </div>
+                            <div class="bar-row">
+                                <span class="bar-label">Atención Física</span>
+                                <div class="bar-wrapper"><div class="bar-fill" style="width: 8%;"></div></div>
+                                <span id="bar-atencion" class="bar-val">1</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <h3>Registro Detallado de PQRs (Actualizado dinámicamente)</h3>
+                    <table id="pqr-table">
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Usuario</th>
+                                <th>Email</th>
+                                <th>Tipo de PQR</th>
+                                <th>Descripción</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Seed data -->
+                            <tr>
+                                <td>02/06/2026</td>
+                                <td>María Gómez</td>
+                                <td>maria.g@gmail.com</td>
+                                <td>Escrituración</td>
+                                <td>Demora en liquidación de predial para escrituras.</td>
+                                <td><span class="status-badge pending">Pendiente</span></td>
+                            </tr>
+                            <tr>
+                                <td>01/06/2026</td>
+                                <td>Carlos Mario Ruiz</td>
+                                <td>carlosruiz@outlook.com</td>
+                                <td>Autenticación</td>
+                                <td>Mucha fila en la caja para pagar derechos de firma.</td>
+                                <td><span class="status-badge progress">En Proceso</span></td>
+                            </tr>
+                            <tr>
+                                <td>01/06/2026</td>
+                                <td>Ana Lucía Narváez</td>
+                                <td>ana.narvaez@univalle.edu.co</td>
+                                <td>Registro Civil</td>
+                                <td>Falta de información clara sobre registro de nacido vivo.</td>
+                                <td><span class="status-badge resolved">Resuelto</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Embedded Chatbot Section -->
+            <section id="interactive-chatbot-section" class="dashboard-section">
+                <div class="dashboard-header">
+                    <div class="badge-live"><span class="dot"></span> PRUEBA LA TECNOESTRUCTURA DIGITAL</div>
+                    <h2>Chatbot Interactivo de Atención al Usuario</h2>
+                    <p>Interactúa con el asistente virtual de la Notaría Tercera. Escribe tu consulta o usa los botones rápidos.</p>
+                </div>
+                
+                <div class="embedded-chat-container">
+                    <div class="chat-header">
+                        <div class="bot-info">
+                            <img src="assistant_avatar.png" alt="Asistente" class="bot-avatar">
+                            <div class="bot-title">
+                                <h4>Asistente Virtual Notarial</h4>
+                                <span>Notaría Tercera de Popayán (SGL System Active)</span>
+                            </div>
+                        </div>
+                        <div class="status-indicator"><span class="status-dot"></span> En línea</div>
+                    </div>
+                    
+                    <div id="chat-messages" class="chat-messages">
+                        <div class="message bot-message">
+                            <p>¡Hola! Bienvenido a la Notaría Tercera de Popayán. Soy su asistente virtual y parte de nuestra tecnoestructura de servicio.</p>
+                        </div>
+                        <div class="message bot-message">
+                            <p>¿En qué puedo colaborarle hoy? Seleccione una de las siguientes opciones rápidas o hágame una pregunta sobre nuestros trámites, personal, historia o radicación de PQRs.</p>
+                        </div>
+                        
+                        <!-- Quick Options -->
+                        <div id="chat-options" class="chat-options">
+                            <button class="option-btn" onclick="handleOption('matrimonio')">Requisitos para Matrimonio</button>
+                            <button class="option-btn" onclick="handleOption('tarifas')">Horarios y Tarifas</button>
+                            <button class="option-btn" onclick="handleOption('pqr')">Radicar PQR (Reclamo)</button>
+                            <button class="option-btn" onclick="handleOption('organizacion')">Ver Estructura de la Notaría</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Chat Input Form -->
+                    <form id="chat-form" class="chat-input-area" onsubmit="handleSend(event)">
+                        <input type="text" id="chat-input" placeholder="Pregunte sobre requisitos de matrimonio, horarios, personal, Software SGL, etc..." required autocomplete="off">
+                        <button type="submit" class="send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <!-- Sidebar Details -->
+        <aside class="blog-sidebar">
+            <div class="sidebar-widget profile-widget">
+                <h3>Sobre este Proyecto</h3>
+                <p>Estudio de caso desarrollado para el trabajo final de <strong>Diseño Organizacional (2026)</strong>.</p>
+                <div class="case-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Organización:</span>
+                        <span class="detail-value">Notaría Tercera de Popayán</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Configuración:</span>
+                        <span class="detail-value">Burocracia Mecánica / Autocracia Centralizada</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Personal:</span>
+                        <span class="detail-value">43 Integrantes (37 Núcleo Fijo)</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Propuesta:</span>
+                        <span class="detail-value">Automatización y Estandarización vía Tecnoestructura</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-widget">
+                <h3>Conceptos Clave de Mintzberg</h3>
+                <ul class="concept-list">
+                    <li>
+                        <strong>Núcleo de Operaciones:</strong>
+                        <p>Los funcionarios que ejecutan el trabajo básico (elaboración de escrituras, firmas, sellos).</p>
+                    </li>
+                    <li>
+                        <strong>Tecnoestructura:</strong>
+                        <p>Analistas que planifican y diseñan los estándares de trabajo (a la cual se integra este Chatbot).</p>
+                    </li>
+                    <li>
+                        <strong>Línea Media:</strong>
+                        <p>Coordinadores encargados de supervisar los silos específicos de la notaría.</p>
+                    </li>
+                    <li>
+                        <strong>Vértice Estratégico:</strong>
+                        <p>El Notario Titular y la Gerencia donde se centraliza la toma de decisiones.</p>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Backoffice Widget -->
+            <div class="sidebar-widget backoffice-widget">
+                <h3>Gestión Interna (Backoffice)</h3>
+                <p>Accede al panel que vería el funcionario encargado de gestionar y clasificar el estado de las PQRs en tiempo real.</p>
+                <a href="backoffice.html" target="_blank" class="backoffice-btn">
+                    Abrir Panel del Funcionario <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="main-footer">
+        <p>&copy; 2026 Trabajo Final de Diseño Organizacional - Universidad de Popayán.</p>
+        <p class="footer-note">Desarrollado para el análisis y propuesta de rediseño de la Notaría Tercera.</p>
+    </footer>
+
+    <!-- El chatbot ahora está embebido en la sección final de la página -->
+
+    <script src="app.js"></script>
+</body>
+</html>

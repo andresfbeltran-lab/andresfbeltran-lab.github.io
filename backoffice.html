@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel del Funcionario - Gestión de PQRs Notaría Tercera</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .backoffice-container {
+            max-width: 1000px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+        }
+        .backoffice-header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 2rem;
+            border-radius: var(--radius);
+            margin-bottom: 2rem;
+            border-bottom: 4px solid var(--accent);
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .backoffice-header h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.8rem;
+            margin-bottom: 0.3rem;
+        }
+        .backoffice-header p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        .pqr-admin-card {
+            background-color: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+        .pqr-admin-card:hover {
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary-light);
+        }
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        .ticket-id {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.05rem;
+        }
+        .ticket-date {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        .card-body p {
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+        }
+        .user-info-row {
+            display: flex;
+            gap: 20px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            background-color: var(--bg-warm);
+            padding: 8px 12px;
+            border-radius: 6px;
+        }
+        .user-info-row span strong {
+            color: var(--text-dark);
+        }
+        .card-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border);
+        }
+        .status-selector {
+            display: flex;
+            gap: 8px;
+        }
+        .status-btn {
+            border: 1px solid var(--border);
+            background-color: var(--white);
+            color: var(--text-dark);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .status-btn.btn-pending:hover, .status-btn.btn-pending.active {
+            background-color: #fff5f5;
+            color: #e53e3e;
+            border-color: #e53e3e;
+        }
+        .status-btn.btn-progress:hover, .status-btn.btn-progress.active {
+            background-color: #fffaf0;
+            color: #dd6b20;
+            border-color: #dd6b20;
+        }
+        .status-btn.btn-resolved:hover, .status-btn.btn-resolved.active {
+            background-color: #f0fff4;
+            color: #38a169;
+            border-color: #38a169;
+        }
+        .timer-info {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #e53e3e;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background-color: #fff5f5;
+            padding: 4px 10px;
+            border-radius: 6px;
+            animation: pulse 1.5s infinite;
+        }
+        .timer-info button {
+            background-color: #e53e3e;
+            color: var(--white);
+            border: none;
+            padding: 2px 6px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.65rem;
+            margin-left: 8px;
+        }
+        .timer-info button:hover {
+            background-color: #c53030;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            background-color: var(--white);
+            border: 2px dashed var(--border);
+            border-radius: var(--radius);
+            color: var(--text-muted);
+        }
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="backoffice-container">
+        <!-- Header -->
+        <header class="backoffice-header">
+            <div>
+                <h1>Panel de Control del Funcionario</h1>
+                <p>Buzón Interno de PQRs - Notaría Tercera de Popayán</p>
+            </div>
+            <button onclick="refreshData()" class="status-btn btn-progress active"><i class="fa-solid fa-rotate"></i> Actualizar Bandeja</button>
+        </header>
+
+        <!-- PQR List Area -->
+        <div id="pqrs-admin-list">
+            <!-- Dynamic content will load here -->
+        </div>
+    </div>
+
+    <script>
+        // Track running timers: ticketId -> timerObj
+        let activeTimers = {};
+
+        function loadPQRs() {
+            // Default seed data if localStorage is empty
+            if (!localStorage.getItem('pqrs')) {
+                const seedPQRs = [
+                    {
+                        id: 4892,
+                        date: "02/06/2026",
+                        name: "María Gómez",
+                        email: "maria.g@gmail.com",
+                        type: "Escrituración",
+                        desc: "Demora en liquidación de predial para escrituras.",
+                        status: "Pendiente",
+                        timerEnd: null
+                    },
+                    {
+                        id: 3105,
+                        date: "01/06/2026",
+                        name: "Carlos Mario Ruiz",
+                        email: "carlosruiz@outlook.com",
+                        type: "Autenticación",
+                        desc: "Mucha fila en la caja para pagar derechos de firma.",
+                        status: "En Proceso",
+                        timerEnd: null
+                    },
+                    {
+                        id: 1987,
+                        date: "01/06/2026",
+                        name: "Ana Lucía Narváez",
+                        email: "ana.narvaez@univalle.edu.co",
+                        type: "Registro Civil",
+                        desc: "Falta de información clara sobre registro de nacido vivo.",
+                        status: "Resuelto",
+                        timerEnd: null
+                    }
+                ];
+                localStorage.setItem('pqrs', JSON.stringify(seedPQRs));
+            }
+            return JSON.parse(localStorage.getItem('pqrs'));
+        }
+
+        function renderPQRs() {
+            const listEl = document.getElementById('pqrs-admin-list');
+            const pqrs = loadPQRs();
+            
+            if (pqrs.length === 0) {
+                listEl.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fa-solid fa-inbox"></i>
+                        <h3>Bandeja de Entrada Vacía</h3>
+                        <p>No hay peticiones, quejas o reclamos pendientes en este momento.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = '';
+            
+            pqrs.forEach(pqr => {
+                const card = document.createElement('div');
+                card.className = `pqr-admin-card pqr-${pqr.id}`;
+                
+                let statusBadgeClass = 'pending';
+                if (pqr.status === 'En Proceso') statusBadgeClass = 'progress';
+                if (pqr.status === 'Resuelto') statusBadgeClass = 'resolved';
+
+                let timerHtml = '';
+                if (pqr.status === 'Resuelto' && pqr.timerEnd) {
+                    const timeLeft = Math.max(0, Math.round((pqr.timerEnd - Date.now()) / 1000));
+                    if (timeLeft > 0) {
+                        const min = Math.floor(timeLeft / 60);
+                        const sec = timeLeft % 60;
+                        const timeStr = `${min}:${sec.toString().padStart(2, '0')}`;
+                        timerHtml = `
+                            <div class="timer-info">
+                                <i class="fa-solid fa-hourglass-half"></i> Eliminando en ${timeStr}
+                                <button onclick="accelerateDelete(${pqr.id})">Acelerar (3s)</button>
+                            </div>
+                        `;
+                        // Start/Maintain ticking
+                        startCountdown(pqr.id, pqr.timerEnd);
+                    }
+                }
+
+                card.innerHTML = `
+                    <div class="card-top">
+                        <span class="ticket-id">Ticket #NT-${pqr.id}</span>
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            ${timerHtml}
+                            <span class="status-badge ${statusBadgeClass}">${pqr.status}</span>
+                            <span class="ticket-date">${pqr.date}</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="user-info-row">
+                            <span><strong>Usuario:</strong> ${pqr.name}</span>
+                            <span><strong>Email:</strong> ${pqr.email}</span>
+                            <span><strong>Área:</strong> ${pqr.type}</span>
+                        </div>
+                        <p><strong>Descripción del caso:</strong></p>
+                        <p style="color: var(--text-dark);">${pqr.desc}</p>
+                    </div>
+                    <div class="card-actions">
+                        <div class="status-selector">
+                            <button class="status-btn btn-pending ${pqr.status === 'Pendiente' ? 'active' : ''}" onclick="updateStatus(${pqr.id}, 'Pendiente')">Pendiente</button>
+                            <button class="status-btn btn-progress ${pqr.status === 'En Proceso' ? 'active' : ''}" onclick="updateStatus(${pqr.id}, 'En Proceso')">En Proceso</button>
+                            <button class="status-btn btn-resolved ${pqr.status === 'Resuelto' ? 'active' : ''}" onclick="updateStatus(${pqr.id}, 'Resuelto')">Resuelto (Eliminar)</button>
+                        </div>
+                        <button class="status-btn btn-pending" onclick="deletePqr(${pqr.id})"><i class="fa-solid fa-trash"></i> Eliminar Fijo</button>
+                    </div>
+                `;
+                listEl.appendChild(card);
+            });
+        }
+
+        function updateStatus(id, newStatus) {
+            let pqrs = loadPQRs();
+            const index = pqrs.findIndex(p => p.id === id);
+            
+            if (index !== -1) {
+                pqrs[index].status = newStatus;
+                
+                // Clear any existing timer for this PQR if changing from Resuelto
+                if (newStatus !== 'Resuelto') {
+                    pqrs[index].timerEnd = null;
+                    if (activeTimers[id]) {
+                        clearInterval(activeTimers[id]);
+                        delete activeTimers[id];
+                    }
+                } 
+                // Set the delete timer if set to Resuelto
+                else if (newStatus === 'Resuelto') {
+                    const timerEnd = Date.now() + 15 * 60 * 1000; // 15 minutes
+                    pqrs[index].timerEnd = timerEnd;
+                }
+                
+                localStorage.setItem('pqrs', JSON.stringify(pqrs));
+                renderPQRs();
+                // Send storage event locally so index.html updates if open side-by-side
+                notifyIndexPage();
+            }
+        }
+
+        function startCountdown(id, timerEnd) {
+            if (activeTimers[id]) return; // Timer already ticking
+
+            activeTimers[id] = setInterval(() => {
+                const timeLeft = Math.round((timerEnd - Date.now()) / 1000);
+                if (timeLeft <= 0) {
+                    clearInterval(activeTimers[id]);
+                    delete activeTimers[id];
+                    deletePqr(id);
+                } else {
+                    renderPQRs();
+                }
+            }, 1000);
+        }
+
+        function accelerateDelete(id) {
+            // Speed up the timer: set end to 3 seconds from now
+            let pqrs = loadPQRs();
+            const index = pqrs.findIndex(p => p.id === id);
+            if (index !== -1) {
+                if (activeTimers[id]) {
+                    clearInterval(activeTimers[id]);
+                    delete activeTimers[id];
+                }
+                const newEnd = Date.now() + 3000; // 3 seconds
+                pqrs[index].timerEnd = newEnd;
+                localStorage.setItem('pqrs', JSON.stringify(pqrs));
+                renderPQRs();
+                startCountdown(id, newEnd);
+            }
+        }
+
+        function deletePqr(id) {
+            if (activeTimers[id]) {
+                clearInterval(activeTimers[id]);
+                delete activeTimers[id];
+            }
+            let pqrs = loadPQRs();
+            pqrs = pqrs.filter(p => p.id !== id);
+            localStorage.setItem('pqrs', JSON.stringify(pqrs));
+            renderPQRs();
+            notifyIndexPage();
+        }
+
+        function refreshData() {
+            renderPQRs();
+        }
+
+        function notifyIndexPage() {
+            // Write a signal to trigger update in index.html
+            localStorage.setItem('pqrs_updated', Date.now());
+        }
+
+        // Listen for changes from index.html (when chatbot adds a new PQR)
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'pqrs' || e.key === 'pqrs_updated') {
+                renderPQRs();
+            }
+        });
+
+        // Initial Load
+        renderPQRs();
+    </script>
+</body>
+</html>
